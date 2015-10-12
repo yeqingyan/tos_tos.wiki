@@ -5,10 +5,10 @@ Reference:
 
 # Using QEMU Debug
 ## Preparation
-Since Qemu will load our kernel.img to the memory starting at address 0x100000, but the arm-none-eabi-ld will link our code to 0x8000 by default. To make these address match, make sure add the following option into link command.
+Since Qemu will load our kernel.img to the memory starting at address 0x100000, but the Raspberry need our code start at 0x8000. To make an image for qemu, use following make command.
 
-    --section-start .init=0x10000
-
+    make qemu
+    
 ## main steps
 **Run QEMU**
 
