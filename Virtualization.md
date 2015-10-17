@@ -5,7 +5,7 @@ Reference:
 
 # Using QEMU Debug
 ## Preparation
-Since Qemu will load our kernel.img to the memory starting at address 0x100000, but the Raspberry need our code start at 0x8000. To make an image for qemu, use following make command.
+Since Qemu will load our kernel.img to the memory starting at address 0x10000, but the Raspberry need our code start at 0x8000. To make an image for qemu, use following make command.
 
     make qemu
     
