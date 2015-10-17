@@ -1,4 +1,4 @@
-# Notes before connect 2 Raspberry Pi
+# Notes before connect 2 Raspberry Pis
 * Since GPIO 2 and 3 have physical pull-up resistor attach to them, they can not be used as GPIO input. 
 * The ground pin of 2 Raspberry Pi must be connected together.
 * The resistors between the IO were used to protect the GPIO pins.
