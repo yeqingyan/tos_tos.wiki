@@ -20,7 +20,7 @@ Run qemu with debug enabled. -s will open a gdbserver on TCP port 1234, -S do no
 
 Open another terminal window, run gdb. Using option -tui to open a text user interface.
 
-    arm-none-eabi-gdb -tui
+    arm-none-eabi-gdb -tui -x gdb_cmd
 
 **Config gdb**
 

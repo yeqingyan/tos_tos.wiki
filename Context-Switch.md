@@ -27,3 +27,16 @@ Address of new process contain the the start function of the new process.
 
 #Note
 In resign() function, we must use all inline-assembly code to do the context-switch, otherwise, if the gcc compiler find there were c code in that function, it will add assembly code before and after our own code, which will push more data into stack. 
+
+# 
+Operating modes: User, FIQ, IRQ, Supervisor, About, System, Undefined.
+
+ARM have 16 general registers r0-r15 and one CPSR register(Current Program Status Register), one SPSR(Saved Program Status Register).
+
+Registers r0-r13: hold data or address values.
+
+Register r14: Link Register(lr), receives the return address when a bl instruction is executed. 
+
+Register r15: Program Coutter(pc), 
+
+Saved Program Status Register: Accessible in Privileged modes(System Mode)
