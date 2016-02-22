@@ -1,4 +1,6 @@
 #Part 1. Without interrupt
+TODO Our SP is not align to 8 here.
+
 When a new process is created, the stack is like this:
 
 | HighAddress |
@@ -40,3 +42,4 @@ Register r14: Link Register(lr), receives the return address when a bl instructi
 Register r15: Program Coutter(pc), 
 
 Saved Program Status Register: Accessible in Privileged modes(System Mode)
+

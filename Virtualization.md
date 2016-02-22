@@ -1,4 +1,5 @@
 # QEMU
+TODO Change machine to raspbi 
     qemu-system-arm -M versatilepb -cpu arm1176 -kernel kernel.img -nographic -serial /dev/null
 Reference:
 <http://www.bravegnu.org/gnu-eprog/arm-lab.html>
@@ -14,7 +15,7 @@ Since Qemu will load our kernel.img to the memory starting at address 0x10000, b
 
 Run qemu with debug enabled. -s will open a gdbserver on TCP port 1234, -S do not start the CPU at startup.
 
-    qemu-system-arm -s -S -M versatilepb -cpu arm1176 -kernel kernel.img -nographic -serial /dev/null
+    ~/qemu_rpi/qemu-riscos/arm-softmmu/qemu-system-arm -s -S -M raspi -cpu arm1176 -kernel kernel.img -nographic -serial /dev/null
 
 **Run gdb**
 
