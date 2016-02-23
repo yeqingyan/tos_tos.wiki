@@ -25,4 +25,5 @@ Option | Description
  --section-start,.stack=0x8000 | stack section start from 0x8000 
 
 #LD option note
-Qemu will load img to address 0x10000, so let code start from address 0x10000 will keep elf files match while debug with qemu.
+Raspi will load image file to adderss 0x8000.
+Qemu will load image file to address 0x10000, so let code start from address 0x10000 will keep elf files match while debug with qemu.

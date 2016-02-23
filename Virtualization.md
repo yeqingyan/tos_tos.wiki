@@ -12,6 +12,7 @@ Since Qemu will load our kernel.img to the memory starting at address 0x10000, b
     
 ## main steps
 **Run QEMU**
+TODO Add script to install qemu-rpi
 
 Run qemu with debug enabled. -s will open a gdbserver on TCP port 1234, -S do not start the CPU at startup.
 
@@ -19,24 +20,9 @@ Run qemu with debug enabled. -s will open a gdbserver on TCP port 1234, -S do no
 
 **Run gdb**
 
-Open another terminal window, run gdb. Using option -tui to open a text user interface.
+Open another terminal window, run gdb. Using option -tui to open a text user interface. gdb_cmd file will be executed to setup up the debug environment.
 
     arm-none-eabi-gdb -tui -x gdb_cmd
-
-**Config gdb**
-
-In gdb, connect to qemu gdb server.
-
-    (gdb) target remote localhost:1234
-   Load symbol file.
-   
-    (gdb) symbol-file build/output.elf
-   Setup layout.
-   
-    (gdb) layout src
-    (gdb) layout regs
-    
-   You should be able to see the source code and register information on the gdb screen.
 
 **Start debug**
 
@@ -45,3 +31,6 @@ Setup break pointer before run gdb, you should be able to debug by use gdb now.
     (gdb) b main
     (gdb) c 
     
+# GPIO Virtualization
+share memory virtualization by use shared memory
+Python need to install sysv-ipc    

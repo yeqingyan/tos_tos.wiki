@@ -1,4 +1,3 @@
-QEMU use SP804 as Timer, PL190 as interrupt controller
 #0 Setup stack pointer for SYS mode and IRQ mode in reset handler.
 
 #1. Enable Timer Interrupt Request 

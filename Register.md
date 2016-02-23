@@ -1,4 +1,13 @@
 #Register 
+ARM have 16 general registers r0-r15 and one CPSR register(Current Program Status Register), one SPSR(Saved Program Status Register).
+
+Registers r0-r13: hold data or address values.
+
+Register r14: Link Register(lr), receives the return address when a bl instruction is executed. 
+
+Register r15: Program Coutter(pc), 
+
+SPSR(Saved Program Status Register): Accessible in Privileged modes(System Mode)
 
 Register | Name | Usage
 --- | --- | ---
@@ -9,3 +18,13 @@ CPSR | TODO | TODO
 SPSR | Saved Program Status Register | In exception mode, SPSR store the value of CPSR when exception occurs
 
 # TODO Banked Register
+
+# Operating modes
+Operating modes: User, FIQ, IRQ, Supervisor, About, System, Undefined.
+
+We only use IRQ and System here.
+
+
+
+
+
