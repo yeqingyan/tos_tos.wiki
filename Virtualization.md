@@ -1,14 +1,9 @@
 # QEMU
-TODO Change machine to raspbi 
-    qemu-system-arm -M versatilepb -cpu arm1176 -kernel kernel.img -nographic -serial /dev/null
-Reference:
-<http://www.bravegnu.org/gnu-eprog/arm-lab.html>
-
 # Using QEMU Debug
 ## Preparation
-Since Qemu will load our kernel.img to the memory starting at address 0x10000, but the Raspberry need our code start at 0x8000. To make an image for qemu, use following make command.
+Since Qemu will load our kernel.img to the memory starting at address 0x10000, but the Raspberry need our code start at 0x8000. To make an image for qemu, change PLATFORM variable in Makefile to qemu:
 
-    make qemu
+    PLATFORM := qemu
     
 ## main steps
 **Run QEMU**

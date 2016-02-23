@@ -1,6 +1,8 @@
-#0 Setup stack pointer for SYS mode and IRQ mode in reset handler.
+#Initialization
+Setup stack pointer for SYS mode and IRQ mode in reset handler.
 
-#1. Enable Timer Interrupt Request 
+#1. Enable Timer Interrupt Request
+ 
 #2. Choose timer
 There is 5 timer in BCM2835: 4 System Timer, 1 ARM Timer.
 
