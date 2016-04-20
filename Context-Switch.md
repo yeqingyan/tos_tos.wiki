@@ -7,6 +7,7 @@ When a new process is created, the stack is like this:
 | --- |
 | Param |
 | Self |
+| 0 |
 | Address of new process |
 | r12 |
 | r11 |

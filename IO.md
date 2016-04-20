@@ -34,6 +34,22 @@ Read
 	    While TOS_WRITE_STAUTS == BUSY:
 	        Wait()
 	    TERMINAL_READ_STATUS = IDLE
+        
+~~~c   
+Raspbian Side
+-------------
+For BIT0 to BIT7:
+    // Wait TOS side to write
+    While TOS_WRITE_PIN == 0:
+        Wait()
+        
+    Read from TOS_OUTPUT_BIT_PIN
+    Set RASPBIAN_READ_PIN = 1
+
+    While TOS_WRITE_PIN == 1:
+        Wait()        
+    RASPBIAN_READ_PIN = 0        
+~~~
 
 ##TOS Side
 Read
@@ -65,3 +81,18 @@ Write
 	    While TERMINAL_READ_STATUS != MSG_RECEIVED:
 	        Wait()
 	    TOS_WRITE_STATUS = IDLE
+
+~~~      
+TOS Side
+-------- 
+For Bit0 to Bit7:
+    // Make sure Raspbian side is read
+    While RASPBIAN_READ_PIN != 0:
+        Wait()
+
+    Write bit to TOS_OUTPUT_BIT_PIN
+    Set TOS_WRITE_PIN = 1
+    While RASPBIAN_READ_PIN != 1:
+        Wait()
+    TOS_WRITE_PIN = 0
+~~~            

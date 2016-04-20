@@ -28,3 +28,92 @@ vector ldr [pc, [pc, #24]] is wrong.
 
 TODO 
 why use .word here.
+
+# Interrupt in ARM
+
+Interrupt | Priority
+---|---
+Reset interrupt | Highest
+Data Abort | 
+FIQ (Fast interrupt) | 
+IRQ (Normal interrupt) | 
+Prefetch Abort | 
+undefined instructions, Software interrupts(SWI) | Lowest
+ 
+SWI: Trigger by "SWI" instruction.
+
+IRQ is masked, when FIQ is entered.
+
+# x86 Interrupt controller 
+x86 architecture using I/O port talk to hardware like 8259A(Interrupt Controller).
+Intel x86s PC may have 1 or 2 8259A.
+* Port 0x20-0x21 for first interrupt controller(8259A-1)
+* Port 0xA0-0xA1 for second interrupt controller(8259A-2)
+See function re_program_interrupt_controller() in intr.c    
+
+# ARM interrupt controller
+ARM architecture do not have port, all communication with hardware is done via memory-mapped I/O.
+The base address to access interrupt controller on ARM is 0x7E00B000, this address is given by Raspberry Pi 
+hareware document(BCM2835 Manual Section 7.5).
+
+To communicate with ARM interrupt controller, read/write to BaseAddress(0x7E00B000)+Offset.
+
+Address offset | Name
+--- | ---
+0x200 | IRQ basic pending
+0x204 | IRQ pending 1
+0x208 | IRQ pending 2
+0x20C | FIQ control
+0x210 | Enable IRQs 1
+0x214 | Enable IRQs 2
+0x218 | Enable Basic IRQs
+0x21C | Disable IRQs 1
+0x220 | Disable IRQs 2
+0x224 | Disable Basic IRQs
+
+# Load interrupt descriptor table
+## X86
+Using "lidt" (Load Interrupt Descriptor Table) instruction to load the interrupt table address to interrupt descriptor table register(IDTR).
+
+## ARM
+ARM do not have a register to store interrupt table, the interrupt table is loaded at a known address start from 0x0000000.
+Interrupt are categoried into 8 groups. When an interrupt happened, function at corresponding address will be called. 
+We need to implement the handler by ourselves.
+
+Address | Interrrupt handler
+---|---
+0x00000000 | Reset handler
+0x00000004 | Undefined instruction handler 
+0x00000008 | SWI interrupt handler
+0x0000000C | Abort (prefetch) handler
+0x00000010 | Abort (data) handler
+0x00000018 | IRQ Interrupt handler
+0x0000001C | FIQ Interrupt handler
+
+For example, the timer interrupt will go to IRQ interrupt.
+ 
+x86 interrupt table have 256 entries, in ARM there are only 8 entries, so in each interrupt handler we need to identify the generated interrupt by reading the IRQ pending registers in Raspi(0x7E00B200-0x7E00B208).
+
+# States Register
+x86 store the interrupt mask status in EFLAG register, ARM store the interrupt mask in CPSR register.
+
+# Context Switch
+
+|x86 |
+| --- |
+|Param | 
+| Self |
+| 0 |
+| EFLAGS | 
+| CS | 
+| ptr\_new\_proc | 
+| EAX - EDI | 
+
+| ARM |
+| --- |
+| Param |
+| Self |
+| 0 |
+| ptr\_new\_proc |
+| r12 - r0 |
+| CPSR_FLAGS |
