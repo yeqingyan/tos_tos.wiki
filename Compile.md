@@ -1,6 +1,6 @@
 # 1. Requirement
 
-## 1.1 GNU toolchain 
+## 1.1 Install GNU toolchain 
 ### 1.1.1 Ubuntu
 
 ```bash
