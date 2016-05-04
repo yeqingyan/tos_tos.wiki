@@ -1,3 +1,4 @@
+# This page is deprecated
 #USB
 ##Feature
 * Not require Interrupt or DMA resources.

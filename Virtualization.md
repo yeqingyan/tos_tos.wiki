@@ -1,3 +1,4 @@
+# This page is deprecated
 # QEMU Virtualiztion
 ## Build QEMU with Raspi and GPIO support 
 Currently, QEMU do not support raspi, in QEMU development branch, it only support Raspi 2 now. The Qemu raspi virtualization is based on qemu-riscos by Sergio L. Pascual.

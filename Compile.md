@@ -1,3 +1,4 @@
+# This page is deprecated
 # 1. Requirement
 
 ## 1.1 Install GNU toolchain 

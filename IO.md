@@ -1,3 +1,4 @@
+# This page is deprecated
 #Part 1. IO without interruption
 We use polling IO before implement interruption, we can use serial or parallel communication to send/receive data between two Raspberry Pi. To avoid make the wiring too complicated, we implement serial communication.
 

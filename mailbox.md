@@ -1,3 +1,4 @@
+# This page is deprecated
 Mailbox let ARM access these channels on Raspberry pi:
 
 #TODO Setup Power in QEMU

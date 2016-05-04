@@ -1,3 +1,4 @@
+# This page is deprecated
 #Register 
 ARM have 16 general registers r0-r15 and one CPSR register(Current Program Status Register), one SPSR(Saved Program Status Register).
 

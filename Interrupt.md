@@ -1,3 +1,4 @@
+# This page is deprecated
 #Initialization
 Setup stack pointer for SYS mode and IRQ mode in reset handler.
 
