@@ -2,47 +2,54 @@
 
 The code is based on Raspberry Pi 1.
 
-# TOS Setup instruction
-## TODO 
-* Tools for build QEMU
-
-
-## Setup environment
-### GNU toolchain 
-####Ubuntu
+# 1. Setup environment
+## 1.1 Ubuntu 
+GNU toolchain
 
 ```bash
 sudo apt-get install gcc-arm-none-eabi
 ```
 
+Package for build QEMU
 
-##TOS on RaspbPi
-###Install Raspbian OS to sdcard (MAC OSX)
-####1. Downlaod [Raspbian OS](https://www.raspberrypi.org/downloads/raspbian/)
-####2. Identify the disk of your SD card
+```bash
+sudo apt-get install git libglib2.0-dev libfdt-dev libpixman-1-dev zlib1g-dev
+sudo apt-get install libsasl2-dev libsdl1.2-dev libseccomp-dev libsnappy-dev libssh2-1-dev
+```  
+
+*Note* Check this [link](http://wiki.qemu.org/Hosts/Linux#Fedora_Linux_.2F_Debian_GNU_Linux_.2F_Ubuntu_Linux_.2F_Linux_Mint) if you meet problem when you compiling QEMU.
+
+# 2. TOS on RaspbPi
+## 2.1 Install Raspbian OS on RaspbPi  (Mac OS X)
+Downlaod [Raspbian OS](https://www.raspberrypi.org/downloads/raspbian/).  
+Identify the disk of your SD card
 
 ``` bash
 diskutil list
 ```
-####3. Unmount SD Card
+
+Unmount SD Card:
 
 ``` bash
 diskutil unmountDisk /dev/disk<disk# from diskutil>
 
 ```
-####4. Copy Image to SD card
+
+Copy Image to SD card:
 
 ``` bash
 sudo dd bs=1m if=image.img of=/dev/rdisk<disk# from diskutil>
 
 ```
-####5. Eject SD card
+
+Eject SD card:
 
 ``` bash
 diskutil eject /dev/disk<disk# from diskutil>
 ```
 
-###Build TOS
+## 2.2 Build TOS
+
 ```bash
 cd ~
 git clone https://github.com/yeqingyan/tos_tos
@@ -69,11 +76,10 @@ make
 
 kernel.img will under tos_tos folder.
 
-###Copy TOS to SDCARD
-Backup the kernel.img on sdcard, replace it with our kernel.img
+Copy TOS to sdcard, remember backup the kernel.img on sdcard, replace it with our kernel.img.
 
-## TOS on QEMU
-### Build QEMU with Raspi and GPIO support 
+#3. TOS on QEMU
+##3.1 Build QEMU with Raspi and GPIO support 
 If qemu do not install under home folder, you need to change QEMU path in tos_tos/run.sh.
 
 ```bash
@@ -83,19 +89,22 @@ cd qemu-tos
 ./configure --enable-debug --target-list=arm-softmmu
 make -j4
 ```
-###Build TOS
+
+Build TOS
+
 ```bash
 cd ~
 git clone https://github.com/yeqingyan/tos_tos
 cd tos_tos
 make 
 ```
-###Run on QEMU
+
+##3.2 Run QEMU
 ```bash
 ./run.sh
 ```
-###Run on QEMU with GDB server
-Run TOS on QEMU, but wait for gdb
+
+##3.3 Run QEMU with support support
 
 ```bash
 ./run_nostart.sh
