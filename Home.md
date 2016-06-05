@@ -15,11 +15,11 @@ sudo apt-get install git libglib2.0-dev libfdt-dev libpixman-1-dev zlib1g-dev
 sudo apt-get install libsasl2-dev libsdl1.2-dev libseccomp-dev libsnappy-dev libssh2-1-dev
 ```  
 
-*Note* Check this [link](http://wiki.qemu.org/Hosts/Linux#Fedora_Linux_.2F_Debian_GNU_Linux_.2F_Ubuntu_Linux_.2F_Linux_Mint) if you meet problem when you compiling QEMU.
+*Note* Check this [link](http://wiki.qemu.org/Hosts/Linux#Fedora_Linux_.2F_Debian_GNU_Linux_.2F_Ubuntu_Linux_.2F_Linux_Mint) if you meet any problems when you compiling QEMU.
 
 # 2. TOS on RaspbPi
-## 2.1 Install Raspbian OS on RaspbPi
-Following the guide [here from raspberrypi.org](https://www.raspberrypi.org/documentation/installation/installing-images/linux.md) to downlaod Raspbian and install it on your sd card.
+## 2.1 Install Noobs on RaspbPi
+Following the guide [here from raspberrypi.org](https://www.raspberrypi.org/downloads/noobs/) to download Noobs and install it on your sd card.
 
 ## 2.2 Build TOS
 
@@ -88,5 +88,4 @@ Open a new tab, run
 ```bash
 ./rungdb.sh
 ```
-
 
