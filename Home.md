@@ -8,7 +8,7 @@ Install GNU toolchain
 sudo apt-get install gcc-arm-none-eabi
 ```
 
-Install Package for build QEMU
+Install Package for build QEMU for TOS
 
 ```bash
 sudo apt-get install git libglib2.0-dev libfdt-dev libpixman-1-dev zlib1g-dev
