@@ -77,7 +77,7 @@ make
 ./run.sh
 ```
 
-##3.3 Run QEMU with support support
+##3.3 Run QEMU with gdb support
 
 ```bash
 ./run_nostart.sh
