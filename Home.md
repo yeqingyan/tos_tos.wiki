@@ -59,7 +59,7 @@ If qemu do not install under home folder, you need to change QEMU path in tos_to
 cd ~
 git clone https://github.com/yeqingyan/qemu-tos.git
 cd qemu-tos
-./configure --enable-debug --target-list=arm-softmmu
+./configure --enable-debug --target-list=arm-softmmu --disable-werror
 make -j4
 ```
 
