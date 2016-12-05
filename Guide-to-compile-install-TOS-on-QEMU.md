@@ -1,4 +1,5 @@
-Guide to compile/install TOS
+Guide to compile/install TOS on QEMU
+
 # 1. Install Virtualbox
 We need Linux environment to compile TOS project and VirtualBox to build a virtual environment.  
 
