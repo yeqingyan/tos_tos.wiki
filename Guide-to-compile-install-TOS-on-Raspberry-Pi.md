@@ -48,10 +48,6 @@ Open terminal, type the following command to download the TOS project.
 git clone https://github.com/yeqingyan/tos_tos
 ```
 
-To build TOS kernel image for Raspberry Pi, go to section 3.3. 
-
-To build TOS kernel image for QEMU, go to section 3.4.
-
 ## 3.3 Build TOS kernel for Raspberry Pi
 Type the following command in terminal:
 
@@ -59,34 +55,6 @@ Type the following command in terminal:
 cd tos_tos && make 
 ```
 
-Then go to section 4 to install TOS on Raspberry Pi.
-
-## 3.4 Build TOS kernel for QEMU
-Type the following command in terminal:
-
-```
-gedit tos_tos/Makefile
-```
-
-Change the second line, 
-
-```
-PLATFORM := raspi 
-```
-
-To:
-
-```
-PLATFORM := qemu
-```
-
-Save the file and type the following command to build TOS kernel for QEMU:
-
-```
-cd tos_tos && make 
-```
-
-Then go to section 5 to run TOS on QEMU.
 # 4. Install TOS on Raspberry Pi
 We use NOOBS to install Raspbian. Raspbian can also be installed directly to SD card by following the guide here, https://www.raspberrypi.org/documentation/installation/installing-images/README.md.
 
@@ -117,67 +85,4 @@ cd tos_tos && make
 After command finished, a file named kernel.img was created under the tos_tos folder, copy kernel.img to the shared folder, then copy it to SD card to replace the original kernel.img. 
 
 Now plug the SD card back to Raspberry Pi, Power on the Raspberry Pi, the welcome message from TOS will shown.
-
-# 5. Run TOS on QEMU
-## 5.1 Build QEMU
-Run the following command in terminal.
-
-```
-sudo apt-get install libglib2.0-dev libfdt-dev libpixman-1-dev zlib1g-dev
-sudo apt-get install libsasl2-dev libsdl1.2-dev libseccomp-dev libsnappy-dev libssh2-1-dev
-cd
-git clone https://github.com/yeqingyan/qemu-tos.git
-cd qemu-tos
-./configure --enable-debug --target-list=arm-softmmu --disable-werror
-make -j4
-```
-
-## 5.2 Run TOS on QEMU
-
-```
-cd ~/tos_tos
-./run.sh
-```
-
-## 5.3 Debug TOS
-The following command will run TOS with gdb attached.
-
-```
-cd ~/tos_tos
-./run_nostart.sh
-```
-
-Open a new terminal then run
-
-```
-./rungdb.sh
-```
-
-Type command in gdb like:
-
-```
-b kernel_main
-c
-```
-
-## 5.4 Connect TOS with train simulator
-The following command will run TOS and connect it to train simulator.
-Install package for train simulator
-
-```
-sudo apt-get install python-tk
-```
-
-Start train simulator first:
-
-```
-cd ~/tos_tos
-./tools/train/train.pyw
-```
-
-Then start TOS in a new terminal with usb-serial support:
-
-```
-./run_train.sh
-```
 
