@@ -73,8 +73,8 @@ Save the file and type the following command to build TOS kernel for QEMU:
 cd tos_tos && make 
 ```
 
-# 5. Run TOS on QEMU
-## 5.1 Build QEMU
+# 4. Run TOS on QEMU
+## 4.1 Build QEMU
 Run the following command in terminal.
 
 ```
@@ -87,14 +87,14 @@ cd qemu-tos
 make -j4
 ```
 
-## 5.2 Run TOS on QEMU
+## 4.2 Run TOS on QEMU
 
 ```
 cd ~/tos_tos
 ./run.sh
 ```
 
-## 5.3 Debug TOS
+## 4.3 Debug TOS
 The following command will run TOS with gdb attached.
 
 ```
@@ -115,7 +115,7 @@ b kernel_main
 c
 ```
 
-## 5.4 Connect TOS with train simulator
+## 4.4 Connect TOS with train simulator
 The following command will run TOS and connect it to train simulator.
 Install package for train simulator
 
