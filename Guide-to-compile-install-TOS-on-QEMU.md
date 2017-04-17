@@ -79,7 +79,7 @@ cd tos_tos && make
 Run the following command in terminal.
 
 ```
-sudo apt-get install libglib2.0-dev libfdt-dev libpixman-1-dev zlib1g-dev
+sudo apt-get install libglib2.0-dev libfdt-dev libpixman-1-dev zlib1g-dev libjson0 libjson0-dev
 sudo apt-get install libsasl2-dev libsdl1.2-dev libseccomp-dev libsnappy-dev libssh2-1-dev
 cd
 git clone https://github.com/yeqingyan/qemu-tos.git
